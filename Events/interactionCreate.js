@@ -1,8 +1,9 @@
 const Discord = require("discord.js")
+require('dotenv').config();
 
 module.exports = async (bot, interaction) => {
 
-    const ownerId = "704008039266517004";
+    const ownerId = process.env.OWNER_ID;
 
     if(interaction.type === Discord.InteractionType.ApplicationCommandAutocomplete) {
 

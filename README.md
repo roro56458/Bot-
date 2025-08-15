@@ -1,0 +1,1 @@
+Avant de commencer n'oublié pas de configuré le .env et d'installer les dep avec ```bash npm install```

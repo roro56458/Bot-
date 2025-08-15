@@ -1,12 +1,12 @@
 const Discord = require ("discord.js")
-const config = require("../config")
 const { Configuration, OpenAIApi } = require("openai");
+require('dotenv').config();
 
 module.exports = async(bot, message) => {
 
-    if(message.channel.id === "1176214824460501152") {
+    if(message.channel.id === process.env.MSG_CHANNEL_ID) {
         const configuration = new Configuration({
-            apiKey: (config.apiKey),
+            apiKey: (process.env.API_KEY),
         });
 
         const openai = new OpenAIApi(configuration);

@@ -3,9 +3,8 @@ const { Client, GatewayIntentBits, ActivityType } = require('discord.js')
 const DBD = require("discord-dashboard")
 const Theme = require("dbd-capriham-theme")
 const loadSlashCommands = require("../Loaders/loadSlashCommands")
-const config = require("../config")
 const loadDatabase = require("../Loaders/loadDatabase")
-
+require('dotenv').config();
 
 module.exports = async bot => {
 
@@ -45,7 +44,7 @@ module.exports = async bot => {
 
     console.log(`${bot.user.tag} est bien en ligne !`)
 
-    await DBD.useLicense(config.license)
+    await DBD.useLicense(process.env.BOT_LICENSE)
     DBD.Dashboard = DBD.UpdatedClass()
 
     const Dashboard = new DBD.Dashboard({
@@ -53,7 +52,7 @@ module.exports = async bot => {
         port: 8080,
         client: {
             id: bot.user.id,
-            secret: (config.secret) 
+            secret: (process.env.BOT_SECRET) 
         },
         redirectUri: "https://localhost:8080/discord/callback",
         domain: "https://localhost",
