@@ -1,1 +1,5 @@
-Avant de commencer n'oublié pas de configuré le .env et d'installer les dep avec ```bash npm install```
+Avant de commencer, n'oublie pas de configurer le `.env` et d'installer les dépendances avec :
+
+```bash
+npm install
+```
